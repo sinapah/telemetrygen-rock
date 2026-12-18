@@ -1,0 +1,16 @@
+name: Pull Requests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pull-request:
+    name: Pull Requests
+    uses: canonical/observability/.github/workflows/rock-pull-request.yaml@v2
+    secrets: inherit
