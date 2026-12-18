@@ -24,3 +24,10 @@ docker run --rm rockcraft-test:latest traces --help
 ```
 
 The entrypoint is `/usr/bin/telemetrygen`; there is no Pebble service.
+
+## CI
+
+- `.github/workflows/pull-request.yaml`: runs the reusable `canonical/observability` rock PR workflow on pull requests to `main`.
+- `.github/workflows/publish.yaml`: builds, tests and uploads the rock to GHCR on pushes to `main`. Runs on pull requests too, but skips uploads.
+- `.github/workflows/cve-scan.yaml`: daily scan of the published GHCR images for CVEs.
+- `.github/ci.yaml`: controls which rock directories are published and scanned (`directory: "*"` selects all of them).
